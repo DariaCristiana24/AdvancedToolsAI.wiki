@@ -32,7 +32,7 @@ Each avatar can move on the x and z axis with a preset speed. (These actions can
 ### Observations
 The AI model is given the following information: its position, the position of the fruit (reward) and, if it is the case, the location of the bomb. In total getting a maximum of 9 observations.
 
-###Rewards
+### Rewards
 When an AI touches a fruit (reward) it gets 10 points. When it touches a bomb or any of the side walls it gets –10 points. For my setup any of these actions result in the episode ending. To better visually track my AI when it touches a fruit the floor turns green, for a bomb it turns red and for a wall it turns white.
 
 ### On episode begin
