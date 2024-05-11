@@ -33,16 +33,21 @@ Each avatar can move on the x and z axis with a preset speed. (These actions can
 The AI model is given the following information: its position, the position of the fruit (reward) and, if it is the case, the location of the bomb. In total getting a maximum of 9 observations.
 
 ### Rewards
-When an AI touches a fruit (reward) it gets 10 points. When it touches a bomb or any of the side walls it gets –10 points. For my setup any of these actions result in the episode ending. To better visually track my AI when it touches a fruit the floor turns green, for a bomb it turns red and for a wall it turns white.
+When an AI touches a fruit (reward) it gets 1 point. When it touches a bomb or any of the side walls it gets –1 point. For my setup any of these actions result in the episode ending. To better visually track my AI when it touches a fruit the floor turns green and for a bomb or an outer wall it turns red. 
 
 ### On episode begin
 When an episode begins the avatar gets moved back to the Vector.Zero local position of the environment and the fruit and bomb (if it is the case) get moved around.
 
 ### Optimizations
-To prevent the AI from just memorizing that one specific position is always the way to go or to avoid, the fruit and the bomb get moved around. In order to have a bit more control on where anything spawns, I create grid at the start of the program. I am also preventing having a fruit and a bomb be spawned in the same spot. 
+To prevent the AI from just memorizing that one specific position is always the way to go or to avoid, the fruit and the bomb get moved around. Additionally, I am also preventing having a fruit and a bomb be spawned in the same spot. 
 
 ### Additional attempts or ideas
-To improve on my AI tried different ideas. One was to play around with the size of the environment. I ended up keeping the environment quite small to make the agents life easier. Another idea was giving the AI an extra observation that would tell him the distance between the fruit and himself. I didn't notice much of an improvement ![](Images/EpisodeLengthBombs.png)in this case so I decided to scrap the idea to keep my testing less complex.
+First Attempt:
+To improve on my AI, I tried different ideas. One was to play around with the size of the environment. I ended up keeping the environment quite small to make the agents life easier. Another idea was giving the AI an extra observation that would tell him the distance between the fruit and himself. I didn't notice much of an improvement in this case, so I decided to scrap the idea to keep my testing less complex. After all my attempts the AI was turning out quite bad having little knowledge in achieving its goal.
+
+Second Attempt:
+I decided to drastically improve my AI, so I started out from the begging to make sure I properly understand what helps its learning process and what doesn’t. So, I recreated the move to goal AI (an ai that just need s to reach a preset target).  This also helped me in making sure that the AI was learning and that there wasn’t something wrong with my setup. From this I learned that the AI shouldn’t have too high of a speed, so that it can be better visualized when learning and that the smaller that platform the quicker it learns as it has less possible paths it can take. I recreated my previous tests with fewer possibilities of places where items can spawn and with a way smaller platform. The difference was immediately obvious as the AI finally looked like it was learning.
+
 
 ## Charts
 
@@ -52,17 +57,19 @@ A quick explanation for the charts:  The horizontal line represents the number o
 ![Episode Length Bombs vs Normal](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/EpisodeLengthBombs.png?raw=true)
 ![Cumulative Reward Bombs vs Normal](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/RewardBombs.png?raw=true)
 
-A steady increase of the episode length can be seen in the normal AI, while bomb AI has a much less drastic increase. Combined with the fact that the bomb AI clearly had a harder time learning it is still quite a big difference. The bomb AI should have learned to better avoid the bombs and outer walls.
+As expected at first the bomb AI has much shorter episodes since it has way more possibilities of dying, However, the bomb AI is quicker to reach the optimal time length per episode (the case in which the agent goes straight to the reward). This means that the presence of the bomb somehow made the AI learn faster than without the bomb. To prove my point that the bomb AI is learning faster I provided a second graph with the cumulative reward, where it can be seen that the bomb AI reached max rewards faster. If left to train more the normal AI should also reach the same episode length as the bomb AI. 
 
 ### Comparing the normal AI with the obstacles AI
  
 ![Episode Length Obstacles vs Normal](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/EpisodeLengthObstacles.png?raw=true)
 ![Cumulative Reward Obstacles vs Normal](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/RewardObstacles.png?raw=true)
  
-Completely opposite to the bomb AI the obstacle algorithms seems to have improved the amount of rewards the agent would get. The episode length follows a more drastic increase.
+The obstacle AI has a way shorter episode as its longest episode because it sort of has less ways to kill itself in longer ways. The way the obstacles are placed actually ends helping the agent by guiding it away from the outer walls. After passing the obstacles the agent just needs to move up or down to find the reward.
 
 ## Analysis
-Adding bombs to the AI drastically decreased its learning efficiency and lowered the episode length. I believe this is means that the agent would quickly just kill himself and not have time to learn more about obtaining a reward. The obstacle agent has a high increase in episode length, leading me to believe that the AI would learn the path (the positions of the obstacles) and then focus on finding the fruit. 
+The highest point in the normal graph represents the moment when the finishes trying the longet paths to the reward. It starts out with less time per episode when it is activaly killing its self in the outside walls and continues to find out where else it can walk. After it learn where the outer walls are it starts going t the reward more often.
+
+The most intersting result of this analsys is that the bomb ai was by far the most efficient in learning. This means that the more guided the AI is with positive or negative rewards the quicker it learns.
 
 ## Conclusion
-It is more efficient to teach the AI one simple task first. Adding obstacles either drastically increased or decreased the episode length, which are two extremes that aren’t necessarily good for having an AI learn something. One doesn’t want an AI to loiter and learn that doing nothing is good, nor to have the AI instantly gain negative points thus ending the episode.
+The learning speed of an AI is improved based on your guidance. Additionally, adding obstacles can also benefit your AI as it might lower the possible bad paths an AI can take. 
