@@ -67,9 +67,29 @@ As expected at first the bomb AI has much shorter episodes since it has way more
 The obstacle AI has a way shorter episode as its longest episode because it sort of has less ways to kill itself in longer ways. The way the obstacles are placed actually ends helping the agent by guiding it away from the outer walls. After passing the obstacles the agent just needs to move up or down to find the reward.
 
 ## Analysis
-The highest point in the normal graph represents the moment when the finishes trying the longet paths to the reward. It starts out with less time per episode when it is activaly killing its self in the outside walls and continues to find out where else it can walk. After it learn where the outer walls are it starts going t the reward more often.
+The highest point in the normal graph represents the moment when the finishes trying the longest paths to the reward. It starts out with less time per episode when it is actively killing its self in the outside walls and continues to find out where else it can walk. After it learn where the outer walls are it starts going t the reward more often.
 
-The most intersting result of this analsys is that the bomb ai was by far the most efficient in learning. This means that the more guided the AI is with positive or negative rewards the quicker it learns.
+The most interesting result of this analysis is that the bomb ai was by far the most efficient in learning. This means that the more guided the AI is with positive or negative rewards the quicker it learns.
+
+## New tests
+After conducting the previews tests I went to obtain some feedback on them. I was advised to conduct more tests in which I see if more bombs help or not the AI and in which I try out an obstacle made to obstruct the agent.
+
+## Two Bombs vs one bomb
+![Episode Length Bomb vs 2 bombs](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/EpisodeLengthExtraBomb.png?raw=true)
+![Cumulative Reward Bomb vs 2 bombs](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/RewardExtraBomb.png?raw=true)
+
+Adding an extra bomb ma de the episode length increases a bit at first. Somehow the AI became more takes some extra time in finding the reward. The quick drop at the beginning is probably the AI realizing that going to quickly in a direction might kill him. After wards he seems to try to find new paths with extra care. 
+
+## Obstructive obstacle vs helping obstacles
+![Episode Length Obstructive obstacle vs helping obstacles](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/EpisodeLengthLongObstacle.png?raw=true)
+![Cumulative Reward Obstructive obstacle vs helping obstacles](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/RewardLongObstacle.png?raw=true)
+
+As expected adding a more obstructive obstacle made the AI have a harder time in reaching the goal in a short period of time.
+
+![Episode Length All](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/EpisodeLengthAll.png?raw=true)
+![Cumulative Reward All](https://github.com/DariaCristiana24/AdvancedToolsAI/blob/main/Images/RewardAll.png?raw=true)
+
+After conducting all of these training sessions with different variables my conclusion is that using tools like bombs or walls can either be your friend or enemy in making your AI more efficient. One bomb really helps the AI while 2 bombs already shows an increase in the episode length. Obstacles can help your AI reach your goal or greatly increase its time. According to the last charts in my case all my cases were better than the normal expect for the long obstacle. 
 
 ## Conclusion
 The learning speed of an AI is improved based on your guidance. Additionally, adding obstacles can also benefit your AI as it might lower the possible bad paths an AI can take. 
